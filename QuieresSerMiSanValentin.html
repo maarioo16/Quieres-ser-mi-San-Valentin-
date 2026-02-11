@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres ser mi San Valentín?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: #ffc0d3;
+            overflow-x: hidden;
+        }
+
+        .page {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #ffd4e5;
+            min-height: 100vh;
+            padding: 40px 30px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.2);
+        }
+
+        .section {
+            margin-bottom: 50px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* PORTADA */
+        .portada {
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        .portada h1 {
+            font-size: 42px;
+            font-family: 'Lucida Handwriting', cursive;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .portada .valentine {
+            font-size: 50px;
+            font-family: 'Brush Script MT', cursive;
+            color: #e91e63;
+            margin-bottom: 30px;
+        }
+
+        .foto-principal {
+            width: 200px;
+            height: 200px;
+            border-radius: 15px;
+            object-fit: cover;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            margin: 20px auto;
+            display: block;
+            border: 5px solid white;
+        }
+
+        /* TE HAN ELEGIDO */
+        .elegido {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .elegido h2 {
+            font-size: 28px;
+            color: #333;
+            border-bottom: 3px solid #e91e63;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .elegido p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .pregunta-box {
+            background: #e91e63;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        /* VALES/CUPONES */
+        .vales {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .vale {
+            background: white;
+            border: 3px dashed #e91e63;
+            border-radius: 10px;
+            padding: 20px 15px;
+            width: 160px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .vale-icon {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        .vale-text {
+            font-size: 14px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        /* 5 RAZONES */
+        .razones {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .razones h2 {
+            font-size: 32px;
+            color: #e91e63;
+            text-align: center;
+            margin-bottom: 10px;
+            font-family: 'Brush Script MT', cursive;
+        }
+
+        .razones h3 {
+            font-size: 18px;
+            color: #666;
+            text-align: center;
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+
+        .razon-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            align-items: flex-start;
+        }
+
+        .razon-num {
+            font-size: 32px;
+            font-weight: bold;
+            color: #e91e63;
+            min-width: 40px;
+        }
+
+        .razon-text {
+            font-size: 16px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* SEÑALES */
+        .senales {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .senales h2 {
+            font-size: 24px;
+            color: #333;
+            text-align: center;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .senales h3 {
+            font-size: 28px;
+            color: #e91e63;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .senal-item {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            align-items: center;
+        }
+
+        .senal-icon {
+            font-size: 24px;
+            color: #e91e63;
+        }
+
+        .senal-text {
+            font-size: 15px;
+            color: #333;
+        }
+
+        /* PRONÓSTICO */
+        .pronostico {
+            background: #fff5f8;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #e91e63;
+            margin: 30px 0;
+        }
+
+        .pronostico h3 {
+            font-size: 20px;
+            color: #e91e63;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pronostico p {
+            font-size: 15px;
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+
+        /* PREGUNTA FINAL */
+        .pregunta-final {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .pregunta-final h2 {
+            font-size: 38px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .pregunta-final .san-valentin-text {
+            font-size: 48px;
+            font-family: 'Brush Script MT', cursive;
+            color: #e91e63;
+            margin-bottom: 30px;
+        }
+
+        .respuestas {
+            text-align: left;
+            max-width: 400px;
+            margin: 25px auto;
+        }
+
+        .respuestas h4 {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .opcion {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+            padding: 12px;
+            background: #fff5f8;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .opcion:hover {
+            background: #ffe4f0;
+            transform: translateX(5px);
+        }
+
+        .opcion input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #e91e63;
+        }
+
+        .opcion label {
+            font-size: 16px;
+            color: #333;
+            cursor: pointer;
+        }
+
+        /* FOTOS POLAROID */
+        .fotos-polaroid {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 15px 15px 40px 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transform: rotate(-2deg);
+            transition: all 0.3s;
+        }
+
+        .polaroid:nth-child(2) {
+            transform: rotate(3deg);
+        }
+
+        .polaroid:nth-child(3) {
+            transform: rotate(-4deg);
+        }
+
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.05);
+            z-index: 10;
+        }
+
+        .polaroid img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .polaroid-text {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 14px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        /* INSTRUCCIONES EDICIÓN */
+        .edit-note {
+            background: #fff9e6;
+            border: 2px dashed #ffc107;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 14px;
+            color: #856404;
+        }
+
+        .edit-note strong {
+            color: #d39e00;
+        }
+        /* BOTÓN ENVIAR */
+        .btn-enviar {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 30px;
+            box-shadow: 0 6px 20px rgba(245, 87, 108, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-enviar:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(245, 87, 108, 0.6);
+        }
+
+        .btn-enviar:active {
+            transform: translateY(-1px);
+        }
+
+        /* MENSAJE DE AGRADECIMIENTO */
+        .mensaje-gracias {
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #fff5f8 0%, #ffe4f0 100%);
+            border-radius: 20px;
+            border: 3px solid #e91e63;
+            animation: aparecer 0.6s ease;
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .mensaje-gracias h3 {
+            font-size: 28px;
+            color: #e91e63;
+            margin-bottom: 15px;
+        }
+
+        .mensaje-gracias p {
+            font-size: 20px;
+            color: #555;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+
+        <!-- PORTADA -->
+        <div class="section portada">
+            <h1>WILL YOU BE MY</h1>
+            <div class="valentine">Valentine?</div>
+        </div>
+
+        <!-- TE HAN ELEGIDO -->
+        <div class="section elegido">
+            <h2>¡TE HAN ELEGIDO!</h2>
+            <p>Después de una exhaustiva búsqueda entre millones de personas, hemos encontrado a la persona <strong>perfecta</strong> para celebrar el 14 de febrero: <strong>¡TÚ!</strong></p>
+            <p>Según fuentes cercanas (mi corazón), eres la persona ideal para ser mi San Valentín aunque sea ha distancia.</p>
+            <div class="pregunta-box">
+                ¿ACEPTAS LA MISIÓN DE SER MI SAN VALENTÍN?
+            </div>
+        </div>
+
+        <!-- VALES -->
+        <div class="vales">
+            <div class="vale">
+                <div class="vale-icon">🎳</div>
+                <div class="vale-text">VALE POR UNA CITA DE BOLOS
+                </div>
+            </div>
+            <div class="vale">
+                <div class="vale-icon">🍽️</div>
+                <div class="vale-text">VALE POR UNA CENA</div>
+            </div>
+            <div class="vale">
+                <div class="vale-icon">💋</div>
+                <div class="vale-text">VALE POR MUCHOS BESOS</div>
+            </div>
+        </div>
+
+        <!-- 5 RAZONES -->
+        <div class="section razones">
+            <h2>5 Razones</h2>
+            <h3>por la que eres Mi Elección Perfecta</h3>
+            
+            <div class="razon-item">
+                <div class="razon-num">1</div>
+                <div class="razon-text">Tienes la sonrisa más bonita del mundo</div>
+            </div>
+            
+            <div class="razon-item">
+                <div class="razon-num">2</div>
+                <div class="razon-text">Contigo, cualquier día se siente especial</div>
+            </div>
+            
+            <div class="razon-item">
+                <div class="razon-num">3</div>
+                <div class="razon-text">Haces que me sienta seguro y feliz contigo</div>
+            </div>
+            
+            <div class="razon-item">
+                <div class="razon-num">4</div>
+                <div class="razon-text">Eres con quien quiero compartir cada momento</div>
+            </div>
+            
+            <div class="razon-item">
+                <div class="razon-num">5</div>
+                <div class="razon-text">Simplemente, eres tú y eso es más que suficiente</div>
+            </div>
+        </div>
+
+        <!-- SEÑALES -->
+        <div class="section senales">
+            <h2>Investigación Especial:</h2>
+            <h3>Señales que Debes Decir que "Sí"</h3>
+            <p style="text-align: center; color: #666; font-size: 14px; margin-bottom: 20px;">
+                <em>Estudios recientes han demostrado que:</em>
+            </p>
+            
+            <div class="senal-item">
+                <div class="senal-icon">✸</div>
+                <div class="senal-text">Si estás leyendo esto y el destino nos ha juntado.</div>
+            </div>
+            
+            <div class="senal-item">
+                <div class="senal-icon">✸</div>
+                <div class="senal-text">Si las siestas y dormir son tu pasión en la vida.</div>
+            </div>
+
+            <div class="senal-item">
+                <div class="senal-icon">✸</div>
+                <div class="senal-text">Si este mensaje te hizo sonreír, ya es una señal.</div>
+            </div>
+            
+            <div class="senal-item">
+                <div class="senal-icon">✸</div>
+                <div class="senal-text">Si respiras oxígeno,  somos compatibles.</div>
+            </div>
+        </div>
+
+        <!-- PRONÓSTICO -->
+        <div class="pronostico">
+    <h3>💕 Pronóstico del Amor para el 14 de Febrero</h3>
+    <p>📊 100% de posibilidades de mensajes bonitos y llamada.</p>
+    <p>🌟 Altas probabilidades de una videollamada especial.</p>
+    <p>⚠️ <strong>Advertencia:</strong> Puede haber exceso de ganas de verte y fotos random.</p>
+</div>
+
+        <!-- PREGUNTA FINAL -->
+        <div class="section pregunta-final">
+            <h2>Quieres ser mi</h2>
+            <div class="san-valentin-text">San Valentín</div>
+            
+            <div class="respuestas">
+                <h4>Marca tu respuesta:</h4>
+                
+                <div class="opcion">
+                    <input type="checkbox" id="opcion1">
+                    <label for="opcion1">Mil veces SÍ</label>
+                </div>
+                
+                <div class="opcion">
+                    <input type="checkbox" id="opcion2">
+                    <label for="opcion2">OBVIO, me muero de la emoción</label>
+                </div>
+                
+                <div class="opcion">
+                    <input type="checkbox" id="opcion3">
+                    <label for="opcion3">Sí, con final feliz ✨</label>
+                </div>
+            </div>
+
+            <!-- BOTÓN ENVIAR -->
+            <button class="btn-enviar" id="btnEnviar" onclick="enviarRespuesta()">
+                Confirmar mi Respuesta 💖
+            </button>
+
+            <!-- MENSAJE DE AGRADECIMIENTO (oculto inicialmente) -->
+            <div class="mensaje-gracias" id="mensajeGracias" style="display: none;">
+                <h3>¡Muchísimas gracias por decir que sí!</h3>
+                <p>Eres la mejor, rizitos 💖</p>
+            </div>
+
+            <!-- FOTOS POLAROID -->
+            <div class="fotos-polaroid">
+                <div class="polaroid">
+                    <img src="elia.jpeg" alt="Foto 1" 
+                         onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22150%22 height=%22150%22%3E%3Crect fill=%22%23ddd%22 width=%22150%22 height=%22150%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2212%22 fill=%22%23999%22%3EFOTO 2%3C/text%3E%3C/svg%3E'">
+                    <div class="polaroid-text">I LOVE YOU</div>
+                </div>
+                
+                <div class="polaroid">
+                    <img src="m_e.jpeg" alt="Foto 2" 
+                         onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22150%22 height=%22150%22%3E%3Crect fill=%22%23ddd%22 width=%22150%22 height=%22150%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2212%22 fill=%22%23999%22%3EFOTO 3%3C/text%3E%3C/svg%3E'">
+                    <div class="polaroid-text">I LOVE YOU</div>
+                </div>
+                
+                <div class="polaroid">
+                    <img src="mario.jpeg" alt="Foto 3" 
+                         onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22150%22 height=%22150%22%3E%3Crect fill=%22%23ddd%22 width=%22150%22 height=%22150%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2212%22 fill=%22%23999%22%3EFOTO 4%3C/text%3E%3C/svg%3E'">
+                    <div class="polaroid-text">I LOVE YOU</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function enviarRespuesta() {
+            // Verificar si marcó alguna opción
+            const opcion1 = document.getElementById('opcion1').checked;
+            const opcion2 = document.getElementById('opcion2').checked;
+            const opcion3 = document.getElementById('opcion3').checked;
+
+            if (!opcion1 && !opcion2 && !opcion3) {
+                alert('¡Por favor marca al menos una respuesta! 💕');
+                return;
+            }
+
+            // Determinar qué opción eligió
+            let respuesta = '';
+            if (opcion1) respuesta = 'Mil veces SÍ';
+            if (opcion2) respuesta = 'OBVIO, me muero de la emoción';
+            if (opcion3) respuesta = 'Sí, con final feliz ✨';
+
+            // Mostrar mensaje de agradecimiento PRIMERO
+            document.getElementById('mensajeGracias').style.display = 'block';
+            document.getElementById('btnEnviar').style.display = 'none';
+            
+            // Scroll suave al mensaje
+            document.getElementById('mensajeGracias').scrollIntoView({ behavior: 'smooth' });
+
+            // Enviar email automáticamente usando Formspree
+            fetch('https://formspree.io/f/mvzbzlqz', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    email: 'mariobodasbermejo@gmail.com',
+                    subject: '💕 ¡DIJO QUE SÍ! - Respuesta de San Valentín',
+                    message: `¡Hola Mario!\n\n¡Tengo buenas noticias! 🎉\n\nLa respuesta fue: ${respuesta}\n\n¡Es oficial, tenemos San Valentín! 💕\n\nCon amor,\nTu Rizitos`
+                })
+            }).then(response => {
+                if (response.ok) {
+                    console.log('Email enviado correctamente');
+                } else {
+                    console.log('Hubo un error al enviar el email');
+                }
+            }).catch(error => {
+                console.log('Error:', error);
+            });
+        }
+    </script>
+</body>
+</html>
